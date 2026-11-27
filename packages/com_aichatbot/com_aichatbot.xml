@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_AICHATBOT</name>
+    <author>Custom Build</author>
+    <creationDate>2026-11</creationDate>
+    <copyright>Copyright (C) 2026</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.2</version>
+    <description>COM_AICHATBOT_XML_DESCRIPTION</description>
+    <namespace path="src">Vendor\Component\Aichatbot</namespace>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <administration>
+        <menu img="class:aichatbot">COM_AICHATBOT</menu>
+        <submenu>
+            <menu link="option=com_aichatbot&amp;view=dashboard" view="dashboard">COM_AICHATBOT_MENU_DASHBOARD</menu>
+            <menu link="option=com_aichatbot&amp;view=knowledgebases" view="knowledgebases">COM_AICHATBOT_MENU_KB</menu>
+            <menu link="option=com_aichatbot&amp;view=chatlogs" view="chatlogs">COM_AICHATBOT_MENU_CHATLOGS</menu>
+            <menu link="option=com_aichatbot&amp;view=settings" view="settings">COM_AICHATBOT_MENU_SETTINGS</menu>
+        </submenu>
+        <files folder="admin">
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+            <folder>services</folder>
+            <folder>forms</folder>
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+        </files>
+        <languages folder="admin">
+            <language tag="en-GB">language/en-GB/en-GB.com_aichatbot.ini</language>
+            <language tag="en-GB">language/en-GB/en-GB.com_aichatbot.sys.ini</language>
+        </languages>
+    </administration>
+
+    <files folder="site">
+        <folder>src</folder>
+    </files>
+    <languages folder="site">
+        <language tag="en-GB">language/en-GB/en-GB.com_aichatbot.ini</language>
+    </languages>
+
+    <media folder="media" destination="com_aichatbot">
+        <folder>js</folder>
+        <folder>css</folder>
+        <folder>images</folder>
+    </media>
+</extension>

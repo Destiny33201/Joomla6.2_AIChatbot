@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="basic">
+        <field name="id" type="number" label="JGLOBAL_FIELD_ID_LABEL" default="0" class="readonly" readonly="true" />
+
+        <field name="title" type="text" label="COM_AICHATBOT_FIELD_TITLE" description="COM_AICHATBOT_FIELD_TITLE_DESC" required="true" size="40" />
+
+        <field name="type" type="list" label="COM_AICHATBOT_FIELD_TYPE" description="COM_AICHATBOT_FIELD_TYPE_DESC" required="true" default="text" onchange="document.getElementById('aichatbot-type-help').dispatchEvent(new Event('change'))">
+            <option value="text">COM_AICHATBOT_TYPE_TEXT</option>
+            <option value="document">COM_AICHATBOT_TYPE_DOCUMENT</option>
+            <option value="website">COM_AICHATBOT_TYPE_WEBSITE</option>
+            <option value="api">COM_AICHATBOT_TYPE_API</option>
+        </field>
+
+        <field name="source" type="text" label="COM_AICHATBOT_FIELD_SOURCE" description="COM_AICHATBOT_FIELD_SOURCE_DESC" size="60" showon="type:website,api" />
+
+        <field name="upload_file" type="file" label="COM_AICHATBOT_FIELD_UPLOAD" description="COM_AICHATBOT_FIELD_UPLOAD_DESC" accept=".pdf,.docx,.txt,.md" showon="type:document" />
+
+        <field name="content" type="textarea" label="COM_AICHATBOT_FIELD_CONTENT" description="COM_AICHATBOT_FIELD_CONTENT_DESC" rows="10" cols="60" showon="type:text" />
+
+        <field name="crawl_depth" type="list" label="COM_AICHATBOT_FIELD_CRAWL_DEPTH" description="COM_AICHATBOT_FIELD_CRAWL_DEPTH_DESC" default="0" showon="type:website">
+            <option value="0">COM_AICHATBOT_CRAWL_SINGLE_PAGE</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </field>
+
+        <field name="crawl_page_limit" type="text" label="COM_AICHATBOT_FIELD_CRAWL_LIMIT" description="COM_AICHATBOT_FIELD_CRAWL_LIMIT_DESC" default="20" size="6" showon="type:website[AND]crawl_depth!:0" />
+
+        <field name="status" type="list" label="JSTATUS" default="1">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+        <field name="language" type="contentlanguage" label="JFIELD_LANGUAGE_LABEL" default="*">
+            <option value="*">JALL</option>
+        </field>
+
+        <field name="ordering" type="hidden" default="0" />
+        <field name="created_by" type="hidden" />
+        <field name="created" type="hidden" />
+    </fieldset>
+
+    <fieldset name="status_info" label="COM_AICHATBOT_FIELDSET_INDEX_STATUS">
+        <field name="index_status" type="text" label="COM_AICHATBOT_FIELD_INDEX_STATUS" readonly="true" default="pending" />
+        <field name="chunk_count" type="text" label="COM_AICHATBOT_FIELD_CHUNK_COUNT" readonly="true" default="0" />
+        <field name="last_indexed" type="text" label="COM_AICHATBOT_FIELD_LAST_INDEXED" readonly="true" />
+        <field name="error" type="textarea" label="COM_AICHATBOT_FIELD_ERROR" readonly="true" rows="3" cols="60" />
+    </fieldset>
+</form>

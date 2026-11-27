@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_AICHATBOT</name>
+    <author>Custom Build</author>
+    <creationDate>2026-09</creationDate>
+    <copyright>Copyright (C) 2026</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.2</version>
+    <description>MOD_AICHATBOT_XML_DESCRIPTION</description>
+    <files>
+        <filename module="mod_aichatbot">mod_aichatbot.php</filename>
+        <folder>services</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.mod_aichatbot.ini</language>
+        <language tag="en-GB">en-GB/en-GB.mod_aichatbot.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="title_override" type="text" label="MOD_AICHATBOT_FIELD_TITLE_OVERRIDE" description="MOD_AICHATBOT_FIELD_TITLE_OVERRIDE_DESC" />
+                <field name="height" type="text" label="MOD_AICHATBOT_FIELD_HEIGHT" default="520" description="MOD_AICHATBOT_FIELD_HEIGHT_DESC" />
+                <field name="note" type="note" label="MOD_AICHATBOT_NOTE_LABEL" description="MOD_AICHATBOT_NOTE_DESC" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" version="4.0" method="upgrade">
+    <name>PKG_AICHATBOT</name>
+    <packagename>aichatbot</packagename>
+    <author>Custom Build</author>
+    <creationDate>2026-11</creationDate>
+    <copyright>Copyright (C) 2026</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.2</version>
+    <description>PKG_AICHATBOT_XML_DESCRIPTION</description>
+
+    <files folder="packages">
+        <file type="component" id="com_aichatbot">com_aichatbot.zip</file>
+        <file type="plugin" id="aichatbot" group="system">plg_system_aichatbot.zip</file>
+        <file type="module" id="mod_aichatbot" client="site">mod_aichatbot.zip</file>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.pkg_aichatbot.sys.ini</language>
+    </languages>
+</extension>

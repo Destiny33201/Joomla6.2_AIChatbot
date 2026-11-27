@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="aiprovider" label="COM_AICHATBOT_FIELDSET_AI">
+        <field name="ai_base_url" type="text" label="COM_AICHATBOT_FIELD_AI_BASE_URL" description="COM_AICHATBOT_FIELD_AI_BASE_URL_DESC" default="https://api.openai.com/v1" size="60" />
+        <field name="ai_api_key" type="password" label="COM_AICHATBOT_FIELD_AI_API_KEY" description="COM_AICHATBOT_FIELD_AI_API_KEY_DESC" filter="raw" autocomplete="new-password" size="60" />
+        <field name="ai_chat_model" type="text" label="COM_AICHATBOT_FIELD_AI_CHAT_MODEL" description="COM_AICHATBOT_FIELD_AI_CHAT_MODEL_DESC" default="gpt-4o-mini" size="40" />
+        <field name="ai_embedding_model" type="text" label="COM_AICHATBOT_FIELD_AI_EMBED_MODEL" description="COM_AICHATBOT_FIELD_AI_EMBED_MODEL_DESC" default="text-embedding-3-small" size="40" />
+        <field name="ai_temperature" type="text" label="COM_AICHATBOT_FIELD_AI_TEMP" description="COM_AICHATBOT_FIELD_AI_TEMP_DESC" default="0.3" size="6" />
+        <field name="ai_max_tokens" type="text" label="COM_AICHATBOT_FIELD_AI_MAXTOKENS" description="COM_AICHATBOT_FIELD_AI_MAXTOKENS_DESC" default="800" size="6" />
+        <field name="ai_system_prompt" type="textarea" label="COM_AICHATBOT_FIELD_SYSTEM_PROMPT" description="COM_AICHATBOT_FIELD_SYSTEM_PROMPT_DESC" rows="5" cols="60"
+               default="You are a helpful assistant for this website. Answer using the provided knowledge base context when relevant. If the answer is not in the context, say you are not sure and offer to help in another way. Be concise and friendly." />
+    </fieldset>
+
+    <fieldset name="context" label="COM_AICHATBOT_FIELDSET_CONTEXT">
+        <field name="business_context" type="textarea" label="COM_AICHATBOT_FIELD_BUSINESS_CONTEXT" description="COM_AICHATBOT_FIELD_BUSINESS_CONTEXT_DESC"
+               hint="COM_AICHATBOT_FIELD_BUSINESS_CONTEXT_HINT" rows="3" cols="60" maxlength="400" default="" />
+    </fieldset>
+
+    <fieldset name="storage" label="COM_AICHATBOT_FIELDSET_STORAGE">
+        <field name="storage_mode" type="list" label="COM_AICHATBOT_FIELD_STORAGE_MODE" description="COM_AICHATBOT_FIELD_STORAGE_MODE_DESC" default="mysql">
+            <option value="mysql">COM_AICHATBOT_STORAGE_MYSQL</option>
+            <option value="vector">COM_AICHATBOT_STORAGE_VECTOR</option>
+        </field>
+        <field name="vector_provider" type="list" label="COM_AICHATBOT_FIELD_VECTOR_PROVIDER" description="COM_AICHATBOT_FIELD_VECTOR_PROVIDER_DESC" default="pinecone" showon="storage_mode:vector">
+            <option value="pinecone">Pinecone</option>
+            <option value="qdrant">Qdrant</option>
+        </field>
+        <field name="vector_endpoint" type="text" label="COM_AICHATBOT_FIELD_VECTOR_ENDPOINT" description="COM_AICHATBOT_FIELD_VECTOR_ENDPOINT_DESC" size="60" showon="storage_mode:vector" />
+        <field name="vector_api_key" type="password" label="COM_AICHATBOT_FIELD_VECTOR_API_KEY" description="COM_AICHATBOT_FIELD_VECTOR_API_KEY_DESC" filter="raw" autocomplete="new-password" size="60" showon="storage_mode:vector" />
+        <field name="vector_namespace" type="text" label="COM_AICHATBOT_FIELD_VECTOR_NAMESPACE" description="COM_AICHATBOT_FIELD_VECTOR_NAMESPACE_DESC" default="default" size="30" showon="storage_mode:vector" />
+        <field name="top_k" type="text" label="COM_AICHATBOT_FIELD_TOPK" description="COM_AICHATBOT_FIELD_TOPK_DESC" default="5" size="6" />
+        <field name="chunk_size" type="text" label="COM_AICHATBOT_FIELD_CHUNK_SIZE" description="COM_AICHATBOT_FIELD_CHUNK_SIZE_DESC" default="900" size="6" />
+        <field name="chunk_overlap" type="text" label="COM_AICHATBOT_FIELD_CHUNK_OVERLAP" description="COM_AICHATBOT_FIELD_CHUNK_OVERLAP_DESC" default="150" size="6" />
+    </fieldset>
+
+    <fieldset name="crawl" label="COM_AICHATBOT_FIELDSET_CRAWL">
+        <field name="crawl_same_domain_only" type="radio" label="COM_AICHATBOT_FIELD_CRAWL_SAMEDOMAIN" default="1" class="btn-group btn-group-yesno">
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="widget" label="COM_AICHATBOT_FIELDSET_WIDGET">
+        <field name="widget_title" type="text" label="COM_AICHATBOT_FIELD_WIDGET_TITLE" description="COM_AICHATBOT_FIELD_WIDGET_TITLE_DESC" default="Chat with us" size="40" />
+        <field name="widget_avatar" type="media" label="COM_AICHATBOT_FIELD_WIDGET_AVATAR" description="COM_AICHATBOT_FIELD_WIDGET_AVATAR_DESC"
+               types="images" preview_width="96" preview_height="96" />
+        <field name="widget_welcome" type="textarea" label="COM_AICHATBOT_FIELD_WIDGET_WELCOME" description="COM_AICHATBOT_FIELD_WIDGET_WELCOME_DESC" rows="2" cols="60" default="Hi! Ask me anything about this site." />
+        <field name="widget_color" type="color" label="COM_AICHATBOT_FIELD_WIDGET_COLOR" description="COM_AICHATBOT_FIELD_WIDGET_COLOR_DESC" default="#2563eb" />
+        <field name="widget_position" type="list" label="COM_AICHATBOT_FIELD_WIDGET_POSITION" description="COM_AICHATBOT_FIELD_WIDGET_POSITION_DESC" default="bottom-right">
+            <option value="bottom-right">COM_AICHATBOT_POSITION_BR</option>
+            <option value="bottom-left">COM_AICHATBOT_POSITION_BL</option>
+        </field>
+        <field name="widget_enabled" type="radio" label="COM_AICHATBOT_FIELD_WIDGET_ENABLED" description="COM_AICHATBOT_FIELD_WIDGET_ENABLED_DESC" default="1" class="btn-group btn-group-yesno">
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        <field name="show_sources" type="radio" label="COM_AICHATBOT_FIELD_SHOW_SOURCES" description="COM_AICHATBOT_FIELD_SHOW_SOURCES_DESC" default="1" class="btn-group btn-group-yesno">
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="quickquestions" label="COM_AICHATBOT_FIELDSET_QUICKQ">
+        <field name="quick_questions" type="subform" label="COM_AICHATBOT_FIELD_QUICKQ" description="COM_AICHATBOT_FIELD_QUICKQ_DESC"
+               multiple="true" min="0" max="10" buttons="add,remove,move"
+               layout="joomla.form.field.subform.repeatable-table" groupByFieldset="false">
+            <form hidden="true" name="list_quick_questions" repeat="true">
+                <field name="label" type="text" label="COM_AICHATBOT_QUICKQ_LABEL" hint="COM_AICHATBOT_QUICKQ_LABEL_HINT" maxlength="40" />
+                <field name="question" type="text" label="COM_AICHATBOT_QUICKQ_QUESTION" hint="COM_AICHATBOT_QUICKQ_QUESTION_HINT" maxlength="300" />
+            </form>
+        </field>
+    </fieldset>
+
+    <fieldset name="fallback" label="COM_AICHATBOT_FIELDSET_FALLBACK">
+        <field name="strict_kb_mode" type="radio" label="COM_AICHATBOT_FIELD_STRICT_KB" description="COM_AICHATBOT_FIELD_STRICT_KB_DESC" default="0" class="btn-group btn-group-yesno">
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        <field name="min_match_score" type="number" label="COM_AICHATBOT_FIELD_MIN_SCORE" description="COM_AICHATBOT_FIELD_MIN_SCORE_DESC" default="0" min="0" max="1" step="0.01" />
+        <field name="fallback_reply" type="textarea" label="COM_AICHATBOT_FIELD_FALLBACK_REPLY" description="COM_AICHATBOT_FIELD_FALLBACK_REPLY_DESC" rows="3" cols="60"
+               default="I'm sorry, I don't have information about that yet. Feel free to ask something else, or contact us directly for further help." />
+    </fieldset>
+
+    <fieldset name="limits" label="COM_AICHATBOT_FIELDSET_LIMITS">
+        <field name="rate_limit_count" type="text" label="COM_AICHATBOT_FIELD_RATE_COUNT" description="COM_AICHATBOT_FIELD_RATE_COUNT_DESC" default="15" size="6" />
+        <field name="rate_limit_window" type="text" label="COM_AICHATBOT_FIELD_RATE_WINDOW" description="COM_AICHATBOT_FIELD_RATE_WINDOW_DESC" default="60" size="6" />
+        <field name="log_chats" type="radio" label="COM_AICHATBOT_FIELD_LOG_CHATS" description="COM_AICHATBOT_FIELD_LOG_CHATS_DESC" default="1" class="btn-group btn-group-yesno">
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        <field name="chat_history_days" type="text" label="COM_AICHATBOT_FIELD_HISTORY_DAYS" description="COM_AICHATBOT_FIELD_HISTORY_DAYS_DESC" default="30" size="6" />
+    </fieldset>
+</form>
